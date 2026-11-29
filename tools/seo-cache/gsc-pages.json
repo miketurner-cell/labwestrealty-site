@@ -2,25 +2,25 @@
  "_doc": "Top search pages for this site from Google Search Console (clicks, then impressions), listing-detail churn removed. Written by realestategander-site tools/gsc-top-pages.py (workflow gsc-top-pages.yml); read by tools/seo-safety-check.py (these pages must keep title, description, canonical, index status, sitemap entry and homepage link) and tools/seo-pages-refresh.py. Do not hand-edit: pin pages in tools/seo-pages.json.",
  "site": "https://labwestrealty.com",
  "slug": "labwest",
- "generated": "2026-11-22T11:53:56Z",
+ "generated": "2026-11-29T11:55:30Z",
  "window": {
-  "start": "2026-10-24",
-  "end": "2026-11-20",
+  "start": "2026-10-31",
+  "end": "2026-11-27",
   "days": 28
  },
  "top": 50,
  "pages": [
   {
    "page": "https://labwestrealty.com/",
-   "clicks": 1,
-   "impressions": 49,
-   "position": 6.8
+   "clicks": 0,
+   "impressions": 73,
+   "position": 10.0
   },
   {
    "page": "https://labwestrealty.com/contact.html",
    "clicks": 0,
-   "impressions": 45,
-   "position": 39.7
+   "impressions": 48,
+   "position": 36.8
   }
  ]
 }
