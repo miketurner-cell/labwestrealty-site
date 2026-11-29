@@ -204,6 +204,9 @@ jobs:
       - name: No served page or function shows 709-896-5001; Goose Bay office number is 709-349-7008 (STRICT 4237, sites D-1117-15)
         # Same test file as Gander's STRICT 4237. Scans tracked *.html, js/*.js and netlify/functions/*.ts for any 896-5001 form. Offline. Exits 1 on drift.
         run: python3 tools/tests/gb-office-phone-test.py
+      - name: Orphan-review redirects (F6), soft landings repointed to their best hub page, one hop, first match wins, targets verified 200 (STRICT 5131, sites D-1129-86)
+        # Offline. Reads the map rows stamped D-1129-86 against _redirects and tools/rollup/orphan-f6-verified-targets.txt. Exits 1 on drift.
+        run: python3 tools/tests/orphan-redirects-f6-test.py
 
   # D-1021-07 (Mike, 2026-10-21, "Post-deploy live check (Recommended)"): after a push to main, wait for Netlify and check what a signed-out
   # visitor gets. A job here, not a new workflow, because labwest-registry-test.py (3) keeps every other workflow dispatch-only. Read-only
