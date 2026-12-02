@@ -2,24 +2,20 @@
 
 # ═══ Security headers (2026-04-15) ═══
 
-# ═══ Deploy-skip for backend-only commits (2026-08-24, Netlify credit-usage
-# fix, ported from Gander's 2026-06-27 / Conv #122 Mike-approved original)
-# ═══
-# SKIP the Netlify deploy when a commit touched ONLY backend tooling
-# (tools/, .github/) — CI scripts, workflow edits, etc: none change the live
-# site. ALWAYS deploy on any served-content change, or if
-# tools/idx-cache/listings-projected.json changed (this site has no IDX
-# pipeline today, so that carve-out is inert here, but the block stays
-# byte-consistent with Gander/Avalon/Goosebay per Convention #15). Errs
-# toward BUILDING on ANY uncertainty (no cached ref / shallow clone / git
-# error / empty diff).
+# ═══ Deploy-skip: redirect-only site (2026-12-02; replaces the 2026-08-24 tools/.github rule) ═══
 [build]
+  # 2026-12-02 (sites, D-1202-12 A16, Q-1201-sites-17 option G): labwestrealty.com only 301s to royallepageturner.com/pages/labrador-west,
+  # so a production deploy is needed only when the redirect or the config changes. The production build runs only when the range
+  # CACHED_COMMIT_REF..COMMIT_REF changes netlify.toml, _redirects or anything under netlify/; every other commit skips (November: 23
+  # production deploys x 15 credits = 345 a month at most). Fails toward BUILDING: no cached ref, an unreadable log or diff (shallow
+  # clone, unknown ref) or an empty diff all build. Deploy previews always build (a skipped preview never finishes Netlify's header and
+  # redirect checks and merge_gate then refuses the PR). STRICT 5202.
   ignore = """
+[ "$CONTEXT" = "deploy-preview" ] && exit 1
 [ -z "$CACHED_COMMIT_REF" ] && exit 1
 D=$(git diff --name-only "$CACHED_COMMIT_REF" "$COMMIT_REF" 2>/dev/null) || exit 1
 [ -z "$D" ] && exit 1
-echo "$D" | grep -qvE "^(tools/|[.]github/)" && exit 1
-echo "$D" | grep -qxF "tools/idx-cache/listings-projected.json" && exit 1
+echo "$D" | grep -qE "^(netlify[.]toml|_redirects|netlify/)" && exit 1
 exit 0
 """
 

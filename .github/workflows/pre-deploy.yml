@@ -207,6 +207,9 @@ jobs:
       - name: Orphan-review redirects (F6), soft landings repointed to their best hub page, one hop, first match wins, targets verified 200 (STRICT 5131, sites D-1129-86)
         # Offline. Reads the map rows stamped D-1129-86 against _redirects and tools/rollup/orphan-f6-verified-targets.txt. Exits 1 on drift.
         run: python3 tools/tests/orphan-redirects-f6-test.py
+      - name: Production deploys only when netlify.toml, _redirects or netlify/ changes; the ignore script fails toward building (STRICT 5202, sites D-1202-12 A16)
+        # Offline. Runs the real [build] ignore script from netlify.toml in temp git repos. Exits 1 on drift.
+        run: python3 tools/tests/labwest-redirect-only-deploys-test.py
 
   # D-1021-07 (Mike, 2026-10-21, "Post-deploy live check (Recommended)"): after a push to main, wait for Netlify and check what a signed-out
   # visitor gets. A job here, not a new workflow, because labwest-registry-test.py (3) keeps every other workflow dispatch-only. Read-only
