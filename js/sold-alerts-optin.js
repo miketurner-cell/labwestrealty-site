@@ -44,7 +44,7 @@
   }
 
   var LS_DISMISSED = "sold-alerts-optin-dismissed-v1";
-  var CONSENT_TEXT = "I'd like to receive email alerts when homes sell in the areas I've chosen.";
+  var CONSENT_TEXT = "I'd like to receive Listing Email Alerts when homes sell in the areas I've chosen.";
   var shown = false;
   var banner = null;
   var dataFetched = false;
