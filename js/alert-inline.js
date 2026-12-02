@@ -84,7 +84,7 @@
         '<label for="' + id + '-consent" style="display:flex;gap:8px;align-items:flex-start;margin:11px 0 0;' +
           'color:' + sub + ';font-size:0.8rem;cursor:pointer;line-height:1.45;">' +
           '<input id="' + id + '-consent" type="checkbox" style="margin-top:3px;flex:0 0 auto;">' +
-          '<span>I agree to receive recurring text alerts from Royal LePage Turner Realty. ' +
+          '<span>I agree to receive recurring Listing Text Alerts from Royal LePage Turner Realty. ' +
           'Msg &amp; data rates may apply. Reply STOP to cancel, HELP for help. No account needed — ' +
           'just reply YES to the confirmation text.</span>' +
         '</label>' +
@@ -106,7 +106,7 @@
       var consent = document.getElementById(id + "-consent").checked;
       msg.style.color = "#d66";
       if (phone.replace(/\D/g, "").length < 10) { msg.textContent = "Please enter a valid 10-digit cell number."; return; }
-      if (!consent) { msg.textContent = "Please check the box to confirm you'd like text alerts."; return; }
+      if (!consent) { msg.textContent = "Please check the box to confirm you'd like Listing Text Alerts."; return; }
       go.disabled = true; go.textContent = "Sending…";
       fetch(SUBSCRIBE_URL, {
         method: "POST", headers: { "Content-Type": "application/json" },
